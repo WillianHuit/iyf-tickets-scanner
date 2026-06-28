@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IYF Tickets Scanner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">IYF Event Manager</p>
+        <h1>Escáner QR</h1>
+      </div>
+      <span id="statusDot" class="status-dot idle"></span>
+    </header>
+
+    <section id="resultPanel" class="result-panel idle">
+      <div id="scanner" class="scanner"></div>
+
+      <div class="message-box">
+        <h2 id="resultTitle">Listo para escanear</h2>
+        <p id="resultMessage">Apunta la cámara al código QR de la entrada.</p>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="startBtn" class="btn primary">Iniciar cámara</button>
+      <button id="stopBtn" class="btn secondary" disabled>Detener</button>
+    </section>
+
+    <footer class="footer">
+      Puentes de Melodías · IYF Guatemala
+    </footer>
+  </main>
+
+  <audio id="okSound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQ4AAACAgICAgP////+AgICAgA==" type="audio/wav" />
+  </audio>
+  <audio id="errorSound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQ4AAAD/////gICAgID/////gIA=" type="audio/wav" />
+  </audio>
+
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
